@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <PhysicalItems>
+    <!-- What a Lantern Ray drops. Cosmic Fauna spawns loot as Ore, so the TypeId must be Ore. -->
+    <PhysicalItem>
+      <Id>
+        <TypeId>Ore</TypeId>
+        <SubtypeId>ExampleAddon_RayScale</SubtypeId>
+      </Id>
+      <DisplayName>Lantern Ray Scale</DisplayName>
+      <Icon>Textures\GUI\Icons\ore_biomass.dds</Icon>
+      <Size>
+        <X>0.2</X>
+        <Y>0.2</Y>
+        <Z>0.05</Z>
+      </Size>
+      <Mass>2</Mass>
+      <Volume>1</Volume>
+      <Model>Models\Components\Sphere.mwm</Model>
+      <PhysicalMaterial>Organic</PhysicalMaterial>
+      <IconSymbol>RAY</IconSymbol>
+      <MinimalPricePerUnit>800</MinimalPricePerUnit>
+      <CanPlayerOrder>true</CanPlayerOrder>
+      <CanPlayerOffer>true</CanPlayerOffer>
+    </PhysicalItem>
+  </PhysicalItems>
+</Definitions>

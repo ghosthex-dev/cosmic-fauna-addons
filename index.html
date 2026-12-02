@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmic Fauna Addon Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE a modder's reference, written by a person: calm, dense, exact
+   IDEA the field notebook of someone who builds creatures: a plate showing a creature's spine, then the manual
+   PICTURE the Lantern Ray drawn as head and segments on their joints, with every body field labelled on it
+   COLOUR white paper and deep abyss violet at night; bioluminescent teal leads, violet supports, coral marks warnings
+   TYPE Space Grotesk for headings, Inter for text, JetBrains Mono for code
+   LAYOUT plate band across the top with the title in its quiet corner; one text column under a row of section links; stacks on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0c1a);--ink:light-dark(#17141f,#ebe7f6);--soft:light-dark(#5a5568,#a9a3bd);--line:light-dark(#e4e0ec,#2a2440);--plate:light-dark(#11202a,#081118);--plateink:#d8f4f2;--teal:light-dark(#007f80,#3fe0d0);--glow:#3fe0d0;--violet:light-dark(#5b34c4,#a88bff);--coral:light-dark(#c2410c,#ff9a6b);--code:light-dark(#f4f2f8,#191427)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.plate{background:var(--plate);color:var(--plateink);padding:clamp(24px,4vw,48px) max(5vw,16px) 0}
+.plate-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.plate h1{font:700 clamp(32px,5vw,50px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.plate .by{color:#8fd8d2;margin:6px 0 0}
+.plate .lede{max-width:62ch;margin:10px 0 0;color:#c4e6e3;font-size:17px}
+.links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0 0}
+.links a{color:#8fd8d2;font-weight:600}
+.links .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#3fe0d0;color:#06201f;text-decoration:none}
+.links .btn:focus-visible,.links a:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
+.fig{overflow-x:auto;margin-top:18px}
+.fig svg{display:block;width:100%;min-width:680px;height:auto}
+.fig text{font:14px Inter,sans-serif;fill:#cfeeed}
+.fig .lab{fill:#8fd8d2;font-size:13px}
+.fig .key{fill:#ffffff;font-weight:600}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:nowrap;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--soft);text-decoration:none;font-size:14.5px;padding:6px 0}
+nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--teal)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+main{max-width:780px;margin:0 auto;padding:8px max(5vw,16px) 64px}
+h2{font:700 clamp(24px,3vw,30px)/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.015em;margin:48px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font:700 19px/1.3 "Space Grotesk",Inter,sans-serif;margin:30px 0 6px}
+p,li{max-width:70ch}
+li{margin:5px 0}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;margin:0;padding:14px 16px}
+pre code{background:none;padding:0;overflow-wrap:normal;white-space:pre}
+.code{position:relative;background:var(--code);border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.copy{position:absolute;top:8px;right:8px;font:600 13px Inter,sans-serif;color:var(--teal);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:32px;padding:0 10px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--teal)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0 4px;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--soft);border-bottom:2px solid var(--line);padding:8px 10px 8px 0}
+td{vertical-align:top;border-bottom:1px solid var(--line);padding:8px 10px 8px 0}
+td:first-child{white-space:nowrap}
+strong{font-weight:600}
+em{color:var(--soft)}
+footer{max-width:780px;margin:0 auto;padding:0 max(5vw,16px) 48px;color:var(--soft);font-size:14px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-size:12.5px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 3.2s ease-in-out infinite}@keyframes p{50%{opacity:.45}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="plate">
+<div class="plate-in">
+<h1>Making creatures for Cosmic Fauna</h1>
+<p class="by">by GhostHex</p>
+<p class="lede">Your own creatures, from your own mod: a definition file and some models give you a working one, and a script can take it further. This page is the full guide; the drawing shows how a creature's pieces sit on its spine.</p>
+<p class="links"><a class="btn" href="https://github.com/ghosthex-dev/cosmic-fauna-addons/archive/refs/heads/main.zip">Download the addon kit</a> <a href="https://github.com/ghosthex-dev/cosmic-fauna-addons">View it on GitHub</a></p>
+<div class="fig">
+<svg viewBox="0 0 1000 300" role="img" aria-label="A creature drawn as a head on joint 0 and four tail segments on joints 1 to 4, facing left, with HeadModel, SegmentLength, HeadRadius, TailRadius and HeadLength marked">
+<defs>
+<radialGradient id="disc" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#2d4f6a"/><stop offset="1" stop-color="#14283a"/></radialGradient>
+<linearGradient id="seg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a4a63"/><stop offset="1" stop-color="#13263a"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8fd8d2"/></marker>
+</defs>
+<!-- capsule outlines: the hit shapes, from HeadRadius tapering to TailRadius -->
+<path d="M268 150 m0 -62 L560 132 L560 168 L268 212" fill="none" stroke="#8fd8d2" stroke-dasharray="5 5" opacity=".55"/>
+<!-- head: a wide disc with its joint at the back -->
+<path d="M120 150 C160 70 260 52 300 92 C318 112 322 136 320 150 C322 164 318 188 300 208 C260 248 160 230 120 150 Z" fill="url(#disc)" stroke="#3fe0d0" stroke-width="1.5"/>
+<path d="M128 150 C170 82 255 68 292 100" fill="none" stroke="#3fe0d0" stroke-width="3" opacity=".8" class="pulse"/>
+<path d="M128 150 C170 218 255 232 292 200" fill="none" stroke="#3fe0d0" stroke-width="3" opacity=".8" class="pulse"/>
+<circle cx="150" cy="150" r="5" fill="#3fe0d0" class="pulse"/>
+<!-- segments, each on its own front joint -->
+<g fill="url(#seg)" stroke="#3fe0d0" stroke-width="1.2">
+<path d="M320 133 L395 137 A13 13 0 0 1 395 163 L320 167 A17 17 0 0 1 320 133Z"/>
+<path d="M395 137 L465 141 A9 9 0 0 1 465 159 L395 163 A13 13 0 0 1 395 137Z"/>
+<path d="M465 141 L530 144 A6 6 0 0 1 530 156 L465 159 A9 9 0 0 1 465 141Z"/>
+<path d="M530 144 L590 148 A2 2 0 0 1 590 152 L530 156 A6 6 0 0 1 530 144Z"/>
+</g>
+<circle cx="594" cy="150" r="4" fill="#3fe0d0" class="pulse"/>
+<!-- joints -->
+<g fill="#ffffff"><circle cx="320" cy="150" r="5"/><circle cx="395" cy="150" r="4"/><circle cx="465" cy="150" r="4"/><circle cx="530" cy="150" r="4"/><circle cx="590" cy="150" r="3.5"/></g>
+<g class="lab" text-anchor="middle"><text x="320" y="122">joint 0</text><text x="395" y="190">1</text><text x="465" y="190">2</text><text x="530" y="190">3</text><text x="590" y="190">4</text></g>
+<!-- forward -->
+<line x1="110" y1="40" x2="40" y2="40" stroke="#8fd8d2" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="118" y="45">forward is -Z</text>
+<!-- HeadLength -->
+<line x1="320" y1="262" x2="122" y2="262" stroke="#8fd8d2" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="221" y="285" text-anchor="middle"><tspan class="key">HeadLength</tspan>: joint 0 to the snout</text>
+<!-- SegmentLength -->
+<line x1="395" y1="214" x2="465" y2="214" stroke="#8fd8d2" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="430" y="236" text-anchor="middle" class="key">SegmentLength</text>
+<!-- labels, each in its own space with a short leader -->
+<line x1="320" y1="104" x2="350" y2="66" stroke="#8fd8d2" stroke-width="1"/>
+<text x="356" y="64"><tspan class="key">HeadModel</tspan> sits on joint 0 and reaches forward</text>
+<line x1="395" y1="137" x2="430" y2="96" stroke="#8fd8d2" stroke-width="1"/>
+<text x="436" y="94"><tspan class="key">Segment</tspan> models sit on their front joint and reach back</text>
+<text x="640" y="140"><tspan class="key">HeadRadius</tspan> at joint 0, tapering to</text>
+<text x="640" y="162"><tspan class="key">TailRadius</tspan> at the last joint: the dashed</text>
+<text x="640" y="184">capsules are what bullets and ships hit</text>
+<text x="640" y="232"><tspan class="key">MaxBend</tspan>: how far each joint may turn</text>
+</svg>
+</div>
+</div>
+</header>
+<nav class="scroll" aria-label="Sections"><a href="#what-you-need">What you need</a><a href="#how-an-addon-fits-together">How an addon fits together</a><a href="#your-first-creature">Your first creature</a><a href="#the-definition-field-by-field">The definition, field by field</a><a href="#making-the-models">Making the models</a><a href="#testing">Testing</a><a href="#scripting">Scripting</a><a href="#api-reference">API reference</a><a href="#publishing">Publishing</a><a href="#when-it-doesn-t-work">When it doesn&#x27;t work</a><a href="#what-you-can-t-do-yet">What you can&#x27;t do (yet)</a></nav>
+<main>
+<p>Cosmic Fauna can load creatures from other mods. You make a normal Space Engineers mod, drop a definition file and some models in it, and anyone who runs both mods gets your creature swimming around their world: spawning on its own, showing up in the admin window, taking damage from turrets, dropping loot, and appearing on the Deep Space Horizons scanner if they've got that too.</p>
+<p>There are two levels to this.</p>
+<ul><li><strong>Definition only.</strong> One XML file describes the creature: its models, how big it is, how it moves (from four built-in behaviours), where it spawns, what it drops. No code. Most creatures can be made this way.</li><li><strong>Definition plus a script.</strong> If you know some C#, your mod can take over the steering, react when your creature is hit or killed, listen for things happening to any creature (including mine), and spawn creatures itself.</li></ul>
+<p>Everything you need is in the addon kit, <a href="https://github.com/ghosthex-dev/cosmic-fauna-addons">github.com/ghosthex-dev/cosmic-fauna-addons</a>: this guide, the API file for scripts, the definition checker, and a working example to copy, the <strong>Lantern Ray</strong>, in <code>ExampleAddon/</code>. Grab it with the green Code button (Download ZIP). I'd start from the example rather than a blank folder. This guide walks through it and then covers everything else.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul><li>Space Engineers, and Cosmic Fauna 0.22.0 or later.</li><li>Some way to make <code>.mwm</code> models. Blender with the SEUT addon works, as does Keen's own MwmBuilder. Any tool that makes models for SE blocks will do; creature models are just models.</li><li>A text editor.</li><li>Python 3, if you want to run the definition checker (recommended, it takes seconds and saves you game restarts).</li><li>For scripts: C# and a little patience with the mod API. Not needed otherwise.</li></ul>
+<h2 id="how-an-addon-fits-together">How an addon fits together</h2>
+<p>An addon is its own mod. It doesn't contain any of Cosmic Fauna's files, and it doesn't replace anything. It just sits next to Cosmic Fauna in the world's mod list. The folder looks like this:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code>YourAddon/
+  Data/
+    CosmicFauna/
+      index.txt              &lt;- lists your definition files, one per line
+      MyCreature.xml         &lt;- one file per creature
+    PhysicalItems_*.sbc      &lt;- the item your creature drops, if it drops one
+    Scripts/YourAddon/       &lt;- only if you write a script
+  Models/...                 &lt;- your .mwm files (any folder you like)
+  Textures/...               &lt;- your textures</code></pre></div>
+<p>Why <code>index.txt</code>? Mods can't list the contents of another mod's folders, only open files by name. So Cosmic Fauna reads <code>Data/CosmicFauna/index.txt</code> from every mod in the world and then opens each file it names. Forget to add a file to the index and it simply won't load. (This catches everyone once.)</p>
+<h2 id="your-first-creature">Your first creature</h2>
+<p>The quickest way in is to copy the example and change it.</p>
+<ol><li><p><strong>Copy <code>ExampleAddon/</code></strong> into <code>%AppData%\SpaceEngineers\Mods\</code> and give the folder a new name.</p></li><li><p><strong>Change the key.</strong> Open <code>Data/CosmicFauna/LanternRay.xml</code>. The <code>Key</code> is how Cosmic Fauna tells creatures apart, in saves, in chat commands and over the network. It has to be unique across every addon out there, so start it with your mod's name: <code>MyMod_GlassShark</code>, not <code>GlassShark</code>. Letters, digits, <code>_</code> and <code>-</code> only.</p></li><li><p><strong>Give it a name and a description.</strong> These show in the admin window and in chat.</p></li><li><p><strong>Point it at your models.</strong> <code>HeadModel</code> is the front piece. <code>Segments</code> is how many pieces follow it, and either <code>SegmentModel</code> (one model used for all of them) or <code>SegmentModels</code> (one each, in order). Paths are relative to your mod's folder.</p></li><li><p><strong>List the file in <code>index.txt</code>.</strong> If you renamed <code>LanternRay.xml</code>, change that line too.</p></li><li><p><strong>Check it.</strong> From the addon kit's folder:</p><div class="code"><button type="button" class="copy">Copy</button><pre><code>python tools/check_addon_definition.py &quot;%AppData%\SpaceEngineers\Mods\YourAddon&quot;</code></pre></div><p>It reads your index and every definition, and tells you about unknown fields, typos in names, bad numbers, and models that aren't where you said. Fix whatever it says until it prints <code>PASS</code>.</p></li><li><p><strong>Load it.</strong> Make a world with Cosmic Fauna and your addon. In chat:</p><p>Or open the admin window (<code>/fauna menu</code>). Your creature is on the Spawn page after the built-in ones, and the Addons page has its on/off switch and spawn rate.</p><ul><li><code>/fauna addons</code>: is your creature listed? Any problems show here too.</li><li><code>/fauna spawn MyMod_GlassShark</code>: spawns one in front of you.</li></ul></li></ol>
+<p>That's a working creature. Everything after this is making it yours.</p>
+<h2 id="the-definition-field-by-field">The definition, field by field</h2>
+<p>Every field has a default, so you only write the ones you want to change. Names are case-sensitive (<code>HeadModel</code>, not <code>headmodel</code>). Numbers use a dot for decimals, whatever your Windows language settings are.</p>
+<h3 id="who-it-is">Who it is</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>Key</code></td><td>(required)</td><td>Unique ID. Prefix it with your mod's name.</td></tr><tr><td><code>Name</code></td><td>(required)</td><td>What players see.</td></tr><tr><td><code>Description</code></td><td>empty</td><td>A line or two for the admin window.</td></tr></tbody></table></div>
+<h3 id="its-body">Its body</h3>
+<p>The body is a <strong>head</strong> and a chain of <strong>segments</strong> behind it, like a spine. Cosmic Fauna moves the head and the segments follow it, swinging in a swimming wave. A creature with no segments is just a head, which is fine for something compact like a jellyfish-ish blob.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>HeadModel</code></td><td>(required)</td><td>Path to the head's <code>.mwm</code>, inside your mod.</td></tr><tr><td><code>Segments</code></td><td>0</td><td>How many pieces follow the head (up to 32).</td></tr><tr><td><code>SegmentModel</code></td><td></td><td>One model used for every segment.</td></tr><tr><td><code>SegmentModels</code></td><td></td><td>Or one per segment, as <code>&lt;string&gt;</code> items, front to back.</td></tr><tr><td><code>SegmentLength</code></td><td>4</td><td>Metres between joints.</td></tr><tr><td><code>HeadRadius</code></td><td>3</td><td>How thick it is at the head, for bullets and bumping into ships.</td></tr><tr><td><code>TailRadius</code></td><td>1</td><td>How thick at the tail's end. It tapers between the two.</td></tr><tr><td><code>HeadLength</code></td><td>0</td><td>How far the head reaches forward of its joint. 0 means the same as <code>HeadRadius</code>.</td></tr><tr><td><code>MaxBend</code></td><td>0.35</td><td>How far each joint can bend, in radians. Lower is stiffer.</td></tr><tr><td><code>MinScale</code>, <code>MaxScale</code></td><td>0.9, 1.1</td><td>Natural spawns pick a size between these. 1 is the size you modelled.</td></tr></tbody></table></div>
+<h3 id="its-glow">Its glow</h3>
+<p>If one of your materials is meant to glow, name it here and Cosmic Fauna will colour it by mood: calm when it's cruising, curious when it's looking at something, angry when it's hunting, afraid when it's running.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>GlowMaterial</code></td><td>none</td><td>The material's name, exactly as it is in your model.</td></tr><tr><td><code>GlowCalm</code></td><td><code>0.3, 0.8, 1.0</code></td><td>Red, green, blue, each 0 to 1.</td></tr><tr><td><code>GlowCurious</code></td><td><code>0.5, 1.0, 0.6</code></td><td></td></tr><tr><td><code>GlowAngry</code></td><td><code>1.0, 0.25, 0.1</code></td><td></td></tr><tr><td><code>GlowAfraid</code></td><td><code>0.4, 0.4, 0.7</code></td><td></td></tr><tr><td><code>GlowLevel</code></td><td>1</td><td>Brightness. Push it past 1 for a hot glow.</td></tr></tbody></table></div>
+<p>Where the material glows is up to its texture: the green channel of the <code>_add</code> texture is the glow mask. Black doesn't glow, white glows fully.</p>
+<h3 id="how-it-moves">How it moves</h3>
+<p>Pick a <code>Behaviour</code>:</p>
+<ul><li><strong>Drifter</strong>: wanders slowly between far-off points, staying in the general area of players. Ignores everyone. Good for big gentle things.</li><li><strong>Wanderer</strong>: like a drifter, but when a ship or an astronaut comes within <code>SenseRange</code> it comes over for a look, circles for a bit, and goes on its way.</li><li><strong>Skittish</strong>: wanders, and keeps away from ships and astronauts it notices. Flees when it's shot.</li><li><strong>Predator</strong>: hunts. Chases what it's set to hunt (<code>Prey</code>) within <code>SenseRange</code>, bites when its head reaches it, and gives up after <code>HuntSeconds</code>.</li></ul>
+<p>All of them run away once they're badly hurt.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>Behaviour</code></td><td>Drifter</td><td>Drifter, Wanderer, Skittish or Predator.</td></tr><tr><td><code>CruiseSpeed</code></td><td>12</td><td>m/s while wandering.</td></tr><tr><td><code>FleeSpeed</code></td><td>35</td><td>m/s when running away.</td></tr><tr><td><code>TurnRate</code></td><td>0.8</td><td>Radians a second. 1 is about a full turn in six seconds.</td></tr><tr><td><code>Sway</code></td><td>1</td><td>How many metres its tail swings side to side, at scale 1.</td></tr><tr><td><code>WaveRate</code></td><td>1.5</td><td>How fast that swimming wave goes.</td></tr><tr><td><code>SenseRange</code></td><td>300</td><td>Metres. How close a ship or astronaut has to be before it notices.</td></tr><tr><td><code>FleeHealth</code></td><td>0.3</td><td>It runs once its health drops below this share (0.3 is 30%).</td></tr><tr><td><code>FleeSeconds</code></td><td>20</td><td>How long it runs for.</td></tr></tbody></table></div>
+<p>Predators also use:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>Prey</code></td><td>Ships</td><td>Ships, Astronauts or Both.</td></tr><tr><td><code>ChaseSpeed</code></td><td>30</td><td>m/s while hunting.</td></tr><tr><td><code>BiteDamage</code></td><td>150</td><td>Damage to the block it bites. An astronaut takes a tenth of this.</td></tr><tr><td><code>BiteSeconds</code></td><td>1.5</td><td>Time between bites.</td></tr><tr><td><code>BiteReach</code></td><td>3</td><td>How close (in metres, beyond its head) it has to get to bite.</td></tr><tr><td><code>HuntSeconds</code></td><td>60</td><td>It gives up after this long and leaves that target alone for a minute.</td></tr></tbody></table></div>
+<h3 id="fighting">Fighting</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>Health</code></td><td>2000</td><td>At scale 1. Bigger ones get more.</td></tr><tr><td><code>Hostile</code></td><td>false</td><td>If true, turrets always shoot it. If false, only turrets set to target neutrals do. A predator counts as hostile while it's hunting either way.</td></tr><tr><td><code>TurretsTarget</code></td><td>true</td><td>Set false and turrets will never aim at it at all.</td></tr><tr><td><code>RamSpeed</code></td><td>15</td><td>A ship hitting it faster than this (m/s) hurts it...</td></tr><tr><td><code>RamDamage</code></td><td>10</td><td>...this much per m/s.</td></tr></tbody></table></div>
+<h3 id="where-and-how-often-it-spawns">Where and how often it spawns</h3>
+<p>Cosmic Fauna checks every 5 seconds, for each player out in space (not on a planet), whether anything should turn up. For your creature, the chance each check is <code>Chance</code> times whatever spawn rate the admin has set (100% by default). So <code>0.03</code> means roughly once every three minutes per player, if there's room under <code>MaxInWorld</code>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>SpawnIn</code></td><td>DeepSpace</td><td>DeepSpace, NearAsteroids, BioClouds (needs Deep Space Horizons) or Anywhere.</td></tr><tr><td><code>Chance</code></td><td>0.02</td><td>Chance per check. Keep it small.</td></tr><tr><td><code>MaxInWorld</code></td><td>4</td><td>Never more than this many at once.</td></tr><tr><td><code>GroupMin</code>, <code>GroupMax</code></td><td>1, 1</td><td>How many turn up together.</td></tr><tr><td><code>MinDistance</code>, <code>MaxDistance</code></td><td>800, 2500</td><td>How far from the player, in metres.</td></tr><tr><td><code>OnByDefault</code></td><td>true</td><td>Whether it's switched on in a new world. Admins can change it either way.</td></tr></tbody></table></div>
+<p>Creatures are removed once every player is more than 12 km away, like the built-in ones.</p>
+<h3 id="when-it-dies">When it dies</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>LootItem</code></td><td>none</td><td>The SubtypeId of an item your mod defines. It must be an <strong>Ore</strong> item (see the example's <code>.sbc</code>).</td></tr><tr><td><code>LootCount</code></td><td>1</td><td>How many, scaled by its size.</td></tr><tr><td><code>CloudColour</code></td><td><code>0.3, 0.6, 1.0</code></td><td>The colour of the cloud it leaves.</td></tr></tbody></table></div>
+<p>The body breaks up and drifts off like the built-in creatures do.</p>
+<h3 id="deep-space-horizons">Deep Space Horizons</h3>
+<p>If the player also runs Deep Space Horizons, your creature can show up on its scanner and in its specimen log. Leave <code>DshName</code> out and it won't.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>DshName</code></td><td>none</td><td>Its name in DSH.</td></tr><tr><td><code>DshSignalHz</code></td><td>600</td><td>Its bio-signal pitch on the scanner.</td></tr><tr><td><code>DshSprite</code></td><td>none</td><td>An LCD texture for the specimen screen, if your mod defines one.</td></tr><tr><td><code>DshFacts</code></td><td>none</td><td>A few short facts, as <code>&lt;string&gt;</code> items, revealed as players study it. Capitals read best on the LCD.</td></tr></tbody></table></div>
+<h2 id="making-the-models">Making the models</h2>
+<p>This is where most of the time goes, so a few things that will save you some.</p>
+<p><strong>The spine.</strong> Cosmic Fauna places each piece on a joint:</p>
+<ul><li>The <strong>head's</strong> origin is its back joint, where the first segment attaches. The head itself extends forward from there.</li><li>Each <strong>segment's</strong> origin is its own front joint. The segment extends backward, <code>SegmentLength</code> metres to the next joint.</li><li>Models face <strong>-Z</strong> (forward), with <strong>+Y</strong> up. Same as SE blocks.</li><li>Units are metres, at scale 1. What you build is the size it'll be.</li></ul>
+<p>Joints need some thought, or you'll see gaps open as it turns. Two ways that work:</p>
+<ul><li>Make each segment a little longer than <code>SegmentLength</code> at the back, and slightly narrower at the front than the piece ahead of it, so it tucks inside when the body bends.</li><li>Or do what the Lantern Ray does: round off both pieces at each joint into a ball the same size, centred on the joint. However the joint bends, the two balls stay on top of each other and nothing opens.</li></ul>
+<p><strong>Keep each piece within about 250 m of its own origin.</strong> SE stores model positions at half precision, so a piece much bigger than that comes out with visibly jittery, stepped geometry. For a big creature, use more segments rather than bigger ones.</p>
+<p><strong>Watch for back faces.</strong> SE doesn't draw the back of a face. If a part of your model is inside out, or you can see into it from somewhere, that bit will be invisible in game. In Blender, turn on backface culling (or colour back faces red) and look all round it.</p>
+<p><strong>After changing a model, restart the game.</strong> Not just the world: the whole game. SE keeps models loaded and won't pick up a changed <code>.mwm</code> otherwise. Same for textures.</p>
+<p><strong>Glow material.</strong> Give the glowing parts their own material and put its name in <code>GlowMaterial</code>. The <code>_add</code> texture's green channel says where it glows.</p>
+<p><strong>Collision.</strong> Cosmic Fauna doesn't use your model for hits. It uses simple capsules along the spine, sized by <code>HeadRadius</code>, <code>TailRadius</code> and <code>HeadLength</code>. If bullets seem to pass through it or hit thin air, adjust those, not the model.</p>
+<h2 id="testing">Testing</h2>
+<ul><li><code>/fauna addons</code> lists every addon creature that loaded, which mod it came from, whether it's on, its spawn rate, how many are out, and any problems. Start here whenever something's off.</li><li><code>/fauna spawn &lt;key&gt;</code> spawns one ahead of you. <code>/fauna spawn &lt;key&gt; 2</code> spawns it at double size.</li><li><code>/fauna species &lt;key&gt; on|off</code> and <code>/fauna rate &lt;key&gt; &lt;percent&gt;</code> switch it and set its rate (or use the admin window's Addons page).</li><li>Problems are also written to the game's log, <code>%AppData%\SpaceEngineers\SpaceEngineers.log</code> (search for <code>[CosmicFauna]</code>).</li><li>To see natural spawning without waiting, turn its rate up to 500% for a test, and remember to turn it back.</li></ul>
+<h2 id="scripting">Scripting</h2>
+<p>You only need this if the four behaviours aren't enough. The script can steer your creature, decide how much damage it takes, do something when it dies, and react to things happening to any creature in the world.</p>
+<h3 id="setting-up">Setting up</h3>
+<ol><li>Copy <code>docs/CosmicFaunaApi.cs</code> from the addon kit into your mod's <code>Data/Scripts/YourAddon/</code> folder.</li><li>Change its namespace to your own (<code>namespace YourAddon.CosmicFaunaAddon</code>). Every addon has its own copy of this file, and if two copies share a namespace the game won't compile either of them.</li><li>Write a session component that creates it and calls <code>Load</code>.</li></ol>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code>[MySessionComponentDescriptor(MyUpdateOrder.NoUpdate)]
+public class GlassSharkBrain : MySessionComponentBase
+{
+    private CosmicFaunaApi _fauna;
+
+    public override void LoadData()
+    {
+        if (!MyAPIGateway.Session.IsServer)
+            return;                       // creatures only think on the server
+        _fauna = new CosmicFaunaApi();
+        _fauna.Load(OnReady);             // OnReady runs once Cosmic Fauna answers
+    }
+
+    protected override void UnloadData()
+    {
+        if (_fauna != null)
+            _fauna.Unload();
+    }
+
+    private void OnReady()
+    {
+        _fauna.SetBrain(&quot;MyMod_GlassShark&quot;, Think, 1);
+    }
+
+    private void Think(long shark)
+    {
+        // runs every frame for every Glass Shark in the world
+    }
+}</code></pre></div>
+<p>It doesn't matter whether your mod loads before or after Cosmic Fauna. Whichever comes second, they find each other.</p>
+<h3 id="brains-and-steering">Brains and steering</h3>
+<p><code>SetBrain(key, think, everyFrames)</code> gives Cosmic Fauna a method to call for each of your creatures. It runs on the server, after the creature's built-in behaviour has had its turn, so you can either take over or just add to it.</p>
+<p><code>Steer(id, direction, speed, turnRate)</code> sets where it goes <strong>for this frame only</strong>. Call it every frame you want control, and stop calling it to hand back to the behaviour. That's why brains usually run every frame (<code>everyFrames</code> = 1) and do anything expensive less often:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code>private void Think(long shark)
+{
+    if ((MyAPIGateway.Session.GameplayFrameCounter + shark) % 30 == 0)
+        LookForPrey(shark);               // twice a second, spread across creatures
+
+    long prey;
+    if (_targets.TryGetValue(shark, out prey) &amp;&amp; _fauna.Exists(prey))
+        _fauna.Steer(shark, _fauna.GetPosition(prey) - _fauna.GetPosition(shark), 40f, 2f);
+}</code></pre></div>
+<p><code>SetMood</code> works the same way: the behaviour sets a mood each frame, and if your brain sets one after it, yours wins for that frame. The mood drives the glow colour.</p>
+<p><code>SetExtra</code> / <code>GetExtra</code> give you one number per creature that's sent to every player along with its movement. Use it for anything clients need to know that isn't position (a charge level, a phase), and read it from a client-side script.</p>
+<h3 id="hits-and-deaths">Hits and deaths</h3>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code>_fauna.SetHitHandler(&quot;MyMod_GlassShark&quot;, (id, damage) =&gt; damage * 0.5f);   // armoured: takes half
+_fauna.SetDeathHandler(&quot;MyMod_GlassShark&quot;, (id, position) =&gt; { /* spawn something, log it, ... */ });</code></pre></div>
+<p>The hit handler gets the damage about to be done and returns what should really be done. Return 0 to shrug it off.</p>
+<h3 id="events">Events</h3>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code>_fauna.Subscribe(OnFaunaEvent);
+
+private void OnFaunaEvent(int kind, long id, string key, float amount, Vector3D position)
+{
+    if (kind == CosmicFaunaApi.EventKilled &amp;&amp; key == &quot;SpaceWhale&quot;)
+    {
+        // someone killed a whale, at position
+    }
+}</code></pre></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Kind</th><th>When</th><th><code>amount</code></th><th><code>position</code></th></tr></thead><tbody><tr><td><code>EventSpawned</code></td><td>A creature appeared (any way: natural, admin, script)</td><td>0</td><td>where</td></tr><tr><td><code>EventDamaged</code></td><td>It lost health this frame</td><td>how much</td><td>where it is</td></tr><tr><td><code>EventKilled</code></td><td>It died</td><td>0</td><td>where</td></tr><tr><td><code>EventRemoved</code></td><td>It went without dying (out of range, or removed by an admin)</td><td>0</td><td>zero</td></tr></tbody></table></div>
+<p>Events cover every creature, built-in ones included. Their keys are: <code>SpaceWhale</code>, <code>SpaceJellyfish</code>, <code>ShieldbackCrab</code>, <code>PlanktonSwarm</code>, <code>VoidEel</code>, <code>HullLeech</code>, <code>StarManta</code>, <code>VoidReef</code>, <code>Siphonophore</code>, <code>AsteroidGrazer</code>, <code>CraterStriker</code>, <code>Leviathan</code>, <code>VoidReaper</code>, <code>VoidKraken</code>, <code>IronjawLeviathan</code>.</p>
+<h3 id="a-few-things-that-bite-people">A few things that bite people</h3>
+<ul><li><strong>Server only.</strong> Steering, damage, spawning and removing only do anything on the server (or in single player). On a client they're ignored. Reading positions and moods works anywhere, for creatures that player can see.</li><li><strong>Don't allocate in a brain.</strong> It runs every frame for every creature. Keep lists as fields and reuse them, like the example does.</li><li><strong>Exceptions are caught.</strong> If your brain, hit handler or death handler throws, the error goes in the log and the world carries on. After 20 failures Cosmic Fauna switches that hook off for the session. An event handler that throws is unsubscribed straight away. Check the log if your script "stops working".</li><li><strong>Raycasts.</strong> If you do your own, keep them short. Long raycasts every frame for every creature add up fast on a server.</li><li><strong>Network messages.</strong> If your mod sends its own, remember SE silently drops unreliable messages over 1 KB.</li></ul>
+<h3 id="registering-creatures-from-a-script">Registering creatures from a script</h3>
+<p>You can skip the XML file and register a creature from code. Same format, as a string:</p>
+<div class="code"><button type="button" class="copy">Copy</button><pre><code>string error = _fauna.RegisterCreature(xmlText, ModContext.ModPath);</code></pre></div>
+<p>Do this on every machine (not just the server), because clients need the definition to draw the creature. Pass <code>ModContext.ModPath</code> so your model paths resolve. The return value is null if it worked, or says what was wrong.</p>
+<h2 id="api-reference">API reference</h2>
+<p>Everything below is on the <code>CosmicFaunaApi</code> object. "Server" means it only does anything on the server.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>Load(onReady)</code> / <code>Unload()</code></td><td>Connect to Cosmic Fauna; disconnect.</td></tr><tr><td><code>IsReady</code></td><td>True once connected.</td></tr><tr><td><code>RegisterCreature(xml, modPath)</code></td><td>Add a creature from definition XML. Returns null or an error.</td></tr><tr><td><code>SetBrain(key, think, everyFrames)</code></td><td>Server. Call <code>think(id)</code> for each creature of that key.</td></tr><tr><td><code>SetHitHandler(key, handler)</code></td><td>Server. <code>handler(id, damage)</code> returns the damage to apply.</td></tr><tr><td><code>SetDeathHandler(key, handler)</code></td><td>Server. <code>handler(id, position)</code> when one dies.</td></tr><tr><td><code>Subscribe(handler)</code> / <code>Unsubscribe(handler)</code></td><td>Server. Events for every creature.</td></tr><tr><td><code>Exists(id)</code></td><td>Is it still in the world?</td></tr><tr><td><code>GetKey(id)</code></td><td>Its species key.</td></tr><tr><td><code>GetMatrix(id)</code> / <code>GetPosition(id)</code></td><td>Where it is and which way it faces.</td></tr><tr><td><code>GetVelocity(id)</code></td><td>m/s.</td></tr><tr><td><code>GetHealth(id)</code></td><td><code>X</code> is health now, <code>Y</code> its maximum.</td></tr><tr><td><code>GetScale(id)</code></td><td>Its size; 1 is as modelled.</td></tr><tr><td><code>GetMood(id)</code> / <code>SetMood(id, mood)</code></td><td>Mood constants are on <code>CosmicFaunaApi</code> (<code>MoodPassive</code>, <code>MoodCurious</code>, <code>MoodFleeing</code>, <code>MoodCharging</code>...). Setting is server only.</td></tr><tr><td><code>GetTarget(id)</code></td><td>Addon creatures: the entity it's watching, avoiding or hunting, or 0.</td></tr><tr><td><code>GetExtra(id)</code> / <code>SetExtra(id, value)</code></td><td>Your own synced number. Setting is server only.</td></tr><tr><td><code>Steer(id, direction, speed, turnRate)</code></td><td>Server, addon creatures. This frame only.</td></tr><tr><td><code>Damage(id, amount)</code></td><td>Server.</td></tr><tr><td><code>Remove(id)</code></td><td>Server. Gone, no death, no loot.</td></tr><tr><td><code>Spawn(key, position, scale)</code></td><td>Server. Returns the new id, or 0. Built-in keys work for creatures that live in open space (whale, jellyfish, eel, manta, reaper, kraken, plankton, leech).</td></tr><tr><td><code>GetCreaturesInSphere(centre, radius, list)</code></td><td>Fills your list with ids.</td></tr><tr><td><code>IsSpeciesEnabled(key)</code></td><td>Is it switched on in this world?</td></tr><tr><td><code>GetSpeciesKeys(list)</code></td><td>Every species key, built-in and addon.</td></tr></tbody></table></div>
+<h2 id="publishing">Publishing</h2>
+<ol><li>Publish your addon from the game's mod screen like any other mod.</li><li>On its Workshop page, add Cosmic Fauna as a <strong>required item</strong>, so players get it automatically.</li><li>Don't copy any of Cosmic Fauna's files into your mod. You don't need them, and they'd go out of date.</li><li>Say what Cosmic Fauna version you tested with. I'll keep the API growing rather than changing, so old addons keep working. If a call your copy of the client file uses ever does change, it writes the problem to the log instead of crashing, and you grab the new file.</li></ol>
+<p>If you make something, I'd genuinely like to see it.</p>
+<h2 id="when-it-doesn-t-work">When it doesn't work</h2>
+<p><strong>My creature isn't in <code>/fauna addons</code> at all.</strong> Is the file listed in <code>Data/CosmicFauna/index.txt</code>? Is the index in exactly that folder? Is your mod actually loaded in this world? Then run the checker.</p>
+<p><strong>It's listed with a problem.</strong> The message says what's wrong and which file. Most are typos in field names (they're case-sensitive) or a model path that doesn't match the file.</p>
+<p><strong>It spawns but I can't see it.</strong> Check the model paths are relative to your mod's folder, and that the <code>.mwm</code> files open in whatever tool you built them with. Restart the whole game after changing models. If parts of it are missing, look for inside-out faces.</p>
+<p><strong>It's invisible to other players.</strong> They need your mod too. The workshop required-item setting takes care of that.</p>
+<p><strong>Bullets go straight through it, or it's hit from too far away.</strong> Adjust <code>HeadRadius</code>, <code>TailRadius</code> and <code>HeadLength</code>. Collision doesn't come from the model.</p>
+<p><strong>Gaps open in its body when it turns.</strong> Lower <code>MaxBend</code>, or make the segments overlap more in the model.</p>
+<p><strong>It never spawns by itself.</strong> Spawning only happens for players in space, not on planets. Check it's switched on, its rate isn't 0%, <code>Chance</code> isn't tiny, and for <code>NearAsteroids</code> there's an asteroid within <code>MaxDistance</code>. Turn the rate up to 500% while testing.</p>
+<p><strong>My script does nothing.</strong> Is it running on the server (<code>IsServer</code>)? Did <code>OnReady</code> run? Is the key in <code>SetBrain</code> exactly the definition's <code>Key</code>? Look in the log for <code>[CosmicFauna]</code> and <code>[CosmicFaunaApi]</code> lines.</p>
+<p><strong>The game won't load my script.</strong> Two copies of <code>CosmicFaunaApi.cs</code> in the same namespace. Change yours.</p>
+<h2 id="what-you-can-t-do-yet">What you can't do (yet)</h2>
+<ul><li>Change the built-in creatures' behaviour or models.</li><li>Animate individual parts of a model (jaws, fins) beyond the spine's swimming wave. A script can't move model parts.</li><li>Make creatures that live on planets. Cosmic Fauna only spawns things in space.</li><li>Give creatures sounds. That's coming for the built-in ones first.</li></ul>
+<p>If one of these is stopping you, let me know what you're trying to make.</p>
+</main>
+<footer>The same guide is <code>docs/ADDON_GUIDE.md</code> in the <a href="https://github.com/ghosthex-dev/cosmic-fauna-addons">addon kit</a>, next to the example addon in <code>ExampleAddon/</code>.</footer>
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', () => {
+      const text = b.parentElement.querySelector('code').textContent;
+      const done = (ok) => { b.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(() => { b.textContent = 'Copy'; }, 1600); };
+      try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+    });
+  }
+}
+</script>
+</body>
+</html>
