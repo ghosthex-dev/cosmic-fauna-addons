@@ -2,12 +2,12 @@
 
 *by GhostHex*
 
-Cosmic Fauna can load creatures from other mods. You make a normal Space Engineers mod, drop a definition file and
-some models in it, and anyone who runs both mods gets your creature swimming around their world: spawning on its own,
-showing up in the admin window, taking damage from turrets, dropping loot, and appearing on the Deep Space Horizons
-scanner if they've got that too.
+Cosmic Fauna can load creatures from other mods. You make a normal Space Engineers mod, put a definition file and
+some models in it, and anyone running both mods gets your creature in their world. It spawns by itself, turns up in
+the admin window, can be shot by turrets and drops loot. If they run Deep Space Horizons as well, it shows up on the
+scanner too.
 
-There are two levels to this.
+You can do it two ways.
 
 - **Definition only.** One XML file describes the creature: its models, how big it is, how it moves (from four
   built-in behaviours), where it spawns, what it drops. No code. Most creatures can be made this way.
@@ -16,7 +16,7 @@ There are two levels to this.
 
 Everything you need is in the addon kit, [github.com/ghosthex-dev/cosmic-fauna-addons](https://github.com/ghosthex-dev/cosmic-fauna-addons): this guide, the API file
 for scripts, the definition checker, and a working example to copy, the **Lantern Ray**, in `ExampleAddon/`. Grab it
-with the green Code button (Download ZIP). I'd start from the example rather than a blank folder. This guide walks through it and then covers everything else.
+with the green Code button (Download ZIP). I'd start from the example rather than a blank folder.
 
 ---
 
@@ -27,7 +27,7 @@ with the green Code button (Download ZIP). I'd start from the example rather tha
   makes models for SE blocks will do; creature models are just models.
 - A text editor.
 - Python 3, if you want to run the definition checker (recommended, it takes seconds and saves you game restarts).
-- For scripts: C# and a little patience with the mod API. Not needed otherwise.
+- For scripts: C#, and some patience with the mod API. Not needed otherwise.
 
 ## How an addon fits together
 
@@ -87,7 +87,7 @@ The quickest way in is to copy the example and change it.
    Or open the admin window (`/fauna menu`). Your creature is on the Spawn page after the built-in ones, and the
    Addons page has its on/off switch and spawn rate.
 
-That's a working creature. Everything after this is making it yours.
+That's it, you've got a creature in game. The rest of this guide is the detail.
 
 ---
 
@@ -456,7 +456,7 @@ Everything below is on the `CosmicFaunaApi` object. "Server" means it only does 
    working. If a call your copy of the client file uses ever does change, it writes the problem to the log instead
    of crashing, and you grab the new file.
 
-If you make something, I'd genuinely like to see it.
+If you make something, post it in the comments on the Cosmic Fauna Workshop page. I want to see it.
 
 ---
 
@@ -469,8 +469,8 @@ exactly that folder? Is your mod actually loaded in this world? Then run the che
 case-sensitive) or a model path that doesn't match the file.
 
 **It spawns but I can't see it.** Check the model paths are relative to your mod's folder, and that the `.mwm` files
-open in whatever tool you built them with. Restart the whole game after changing models. If parts of it are missing, look for inside-out
-faces.
+open in whatever tool you built them with. Restart the whole game after changing models. If parts of it are
+missing, look for inside-out faces.
 
 **It's invisible to other players.** They need your mod too. The workshop required-item setting takes care of that.
 
