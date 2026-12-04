@@ -25,3 +25,5 @@ python tools/check_addon_definition.py path\to\your\mod
 ```
 
 Found a problem with the kit, or made something? Open an issue.
+
+The kit is MIT licensed (see `LICENSE`): copy the example, change it, publish your addon however you like.
