@@ -7,12 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-/* VOICE a modder's reference, written by a person: calm, dense, exact
-   IDEA the field notebook of someone who builds creatures: a plate showing a creature's spine, then the manual
-   PICTURE the Lantern Ray drawn as head and segments on their joints, with every body field labelled on it
-   COLOUR white paper and deep abyss violet at night; bioluminescent teal leads, violet supports, coral marks warnings
-   TYPE Space Grotesk for headings, Inter for text, JetBrains Mono for code
-   LAYOUT plate band across the top with the title in its quiet corner; one text column under a row of section links; stacks on a phone */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0c1a);--ink:light-dark(#17141f,#ebe7f6);--soft:light-dark(#5a5568,#a9a3bd);--line:light-dark(#e4e0ec,#2a2440);--plate:light-dark(#11202a,#081118);--plateink:#d8f4f2;--teal:light-dark(#007f80,#3fe0d0);--glow:#3fe0d0;--violet:light-dark(#5b34c4,#a88bff);--coral:light-dark(#c2410c,#ff9a6b);--code:light-dark(#f4f2f8,#191427)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -75,14 +69,11 @@ footer{max-width:780px;margin:0 auto;padding:0 max(5vw,16px) 48px;color:var(--so
 <linearGradient id="seg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a4a63"/><stop offset="1" stop-color="#13263a"/></linearGradient>
 <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8fd8d2"/></marker>
 </defs>
-<!-- capsule outlines: the hit shapes, from HeadRadius tapering to TailRadius -->
 <path d="M268 150 m0 -62 L560 132 L560 168 L268 212" fill="none" stroke="#8fd8d2" stroke-dasharray="5 5" opacity=".55"/>
-<!-- head: a wide disc with its joint at the back -->
 <path d="M120 150 C160 70 260 52 300 92 C318 112 322 136 320 150 C322 164 318 188 300 208 C260 248 160 230 120 150 Z" fill="url(#disc)" stroke="#3fe0d0" stroke-width="1.5"/>
 <path d="M128 150 C170 82 255 68 292 100" fill="none" stroke="#3fe0d0" stroke-width="3" opacity=".8" class="pulse"/>
 <path d="M128 150 C170 218 255 232 292 200" fill="none" stroke="#3fe0d0" stroke-width="3" opacity=".8" class="pulse"/>
 <circle cx="150" cy="150" r="5" fill="#3fe0d0" class="pulse"/>
-<!-- segments, each on its own front joint -->
 <g fill="url(#seg)" stroke="#3fe0d0" stroke-width="1.2">
 <path d="M320 133 L395 137 A13 13 0 0 1 395 163 L320 167 A17 17 0 0 1 320 133Z"/>
 <path d="M395 137 L465 141 A9 9 0 0 1 465 159 L395 163 A13 13 0 0 1 395 137Z"/>
@@ -90,19 +81,14 @@ footer{max-width:780px;margin:0 auto;padding:0 max(5vw,16px) 48px;color:var(--so
 <path d="M530 144 L590 148 A2 2 0 0 1 590 152 L530 156 A6 6 0 0 1 530 144Z"/>
 </g>
 <circle cx="594" cy="150" r="4" fill="#3fe0d0" class="pulse"/>
-<!-- joints -->
 <g fill="#ffffff"><circle cx="320" cy="150" r="5"/><circle cx="395" cy="150" r="4"/><circle cx="465" cy="150" r="4"/><circle cx="530" cy="150" r="4"/><circle cx="590" cy="150" r="3.5"/></g>
 <g class="lab" text-anchor="middle"><text x="320" y="122">joint 0</text><text x="395" y="190">1</text><text x="465" y="190">2</text><text x="530" y="190">3</text><text x="590" y="190">4</text></g>
-<!-- forward -->
 <line x1="110" y1="40" x2="40" y2="40" stroke="#8fd8d2" stroke-width="1.5" marker-end="url(#ar)"/>
 <text x="118" y="45">forward is -Z</text>
-<!-- HeadLength -->
 <line x1="320" y1="262" x2="122" y2="262" stroke="#8fd8d2" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
 <text x="221" y="285" text-anchor="middle"><tspan class="key">HeadLength</tspan>: joint 0 to the snout</text>
-<!-- SegmentLength -->
 <line x1="395" y1="214" x2="465" y2="214" stroke="#8fd8d2" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
 <text x="430" y="236" text-anchor="middle" class="key">SegmentLength</text>
-<!-- labels, each in its own space with a short leader -->
 <line x1="320" y1="104" x2="350" y2="66" stroke="#8fd8d2" stroke-width="1"/>
 <text x="356" y="64"><tspan class="key">HeadModel</tspan> sits on joint 0 and reaches forward</text>
 <line x1="395" y1="137" x2="430" y2="96" stroke="#8fd8d2" stroke-width="1"/>
