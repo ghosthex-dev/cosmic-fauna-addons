@@ -132,7 +132,7 @@ namespace YourMod.CosmicFaunaAddon
                 ready();
         }
 
-        // ---- Your creatures --------------------------------------------------------------------------------------------
+        // Your creatures
 
         /// <summary>A creature from definition XML (same format as a Data/CosmicFauna file). modPath: your ModContext.ModPath. Returns null, or what's wrong.</summary>
         public string RegisterCreature(string xml, string modPath) { return IsReady ? _registerCreature(xml, modPath) : "Cosmic Fauna isn't ready"; }
@@ -150,7 +150,7 @@ namespace YourMod.CosmicFaunaAddon
         public void Subscribe(Action<int, long, string, float, Vector3D> handler) { if (IsReady) _subscribe(handler, true); }
         public void Unsubscribe(Action<int, long, string, float, Vector3D> handler) { if (IsReady) _subscribe(handler, false); }
 
-        // ---- Any creature, by id ---------------------------------------------------------------------------------------
+        // Any creature, by id
 
         public bool Exists(long id) { return IsReady && _exists(id); }
         /// <summary>Its species key: an addon's Key, or a built-in name like "SpaceWhale".</summary>
@@ -174,7 +174,7 @@ namespace YourMod.CosmicFaunaAddon
         public void Damage(long id, float amount) { if (IsReady) _damage(id, amount); }
         public void Remove(long id) { if (IsReady) _remove(id); }
 
-        // ---- The world ---------------------------------------------------------------------------------------------------
+        // The world
 
         /// <summary>Server: a creature by key at a point; returns its id, or 0. Built-in keys work for creatures of open space.</summary>
         public long Spawn(string key, Vector3D position, float scale = 1f) { return IsReady ? _spawn(key, position, scale) : 0L; }

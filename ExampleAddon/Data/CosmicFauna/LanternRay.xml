@@ -1,16 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Lantern Ray: the example creature for Cosmic Fauna addons.
-  Copy this file, change the Key (keep your mod's name at the front so it can't clash with anyone else's),
-  point the models at your own, and list the file in index.txt next to it.
-  Every field you leave out keeps its default; docs/ADDON_GUIDE.md has the full list.
--->
+<!-- Fields you leave out keep their defaults. Start the Key with your mod's name so it can't clash with other addons. -->
 <AddonCreatureDefinition>
   <Key>ExampleAddon_LanternRay</Key>
   <Name>Lantern Ray</Name>
   <Description>A small ray that drifts round asteroids in loose schools, lit from inside. Shy of ships.</Description>
 
-  <!-- Body: a head piece on its joint, then four tail segments behind it. Paths are inside this mod. -->
+  <!-- Model paths are relative to this mod's folder. -->
   <HeadModel>Models\CosmicFauna\LanternRay\lantern_ray_head.mwm</HeadModel>
   <Segments>4</Segments>
   <SegmentModels>
@@ -19,8 +14,7 @@
     <string>Models\CosmicFauna\LanternRay\lantern_ray_tail_3.mwm</string>
     <string>Models\CosmicFauna\LanternRay\lantern_ray_tail_4.mwm</string>
   </SegmentModels>
-  <!-- Sizes in metres, as modelled. The head is a 12 m wide disc; the hit capsules are rounder than that, which is
-       close enough for bullets. HeadLength is how far the snout reaches ahead of the head's joint. -->
+  <!-- Metres. -->
   <SegmentLength>0.85</SegmentLength>
   <HeadRadius>2.5</HeadRadius>
   <TailRadius>0.1</TailRadius>
@@ -29,14 +23,13 @@
   <MinScale>0.8</MinScale>
   <MaxScale>1.3</MaxScale>
 
-  <!-- The glow follows its mood. Colours are red, green, blue from 0 to 1. -->
+  <!-- Colours are red, green, blue, from 0 to 1. -->
   <GlowMaterial>LanternRay_Glow</GlowMaterial>
   <GlowCalm>0.35, 0.9, 1.0</GlowCalm>
   <GlowCurious>0.6, 1.0, 0.7</GlowCurious>
   <GlowAfraid>0.9, 0.5, 1.0</GlowAfraid>
   <GlowLevel>1.2</GlowLevel>
 
-  <!-- Movement. Skittish: wanders, and keeps clear of ships and suits it notices. -->
   <Behaviour>Skittish</Behaviour>
   <CruiseSpeed>9</CruiseSpeed>
   <FleeSpeed>28</FleeSpeed>
@@ -48,7 +41,6 @@
   <Health>900</Health>
   <Hostile>false</Hostile>
 
-  <!-- Spawning: small schools near asteroids. -->
   <SpawnIn>NearAsteroids</SpawnIn>
   <Chance>0.03</Chance>
   <MaxInWorld>8</MaxInWorld>
@@ -57,12 +49,12 @@
   <MinDistance>400</MinDistance>
   <MaxDistance>2000</MaxDistance>
 
-  <!-- Death: its loot item is defined in this mod's PhysicalItems_LanternRay.sbc. -->
+  <!-- Defined in PhysicalItems_LanternRay.sbc. -->
   <LootItem>ExampleAddon_RayScale</LootItem>
   <LootCount>2</LootCount>
   <CloudColour>0.35, 0.85, 1.0</CloudColour>
 
-  <!-- Deep Space Horizons, if it's installed: the ray shows up on the scanner and in the specimen log. -->
+  <!-- Deep Space Horizons scanner entry (optional). -->
   <DshName>Lantern Ray</DshName>
   <DshSignalHz>900</DshSignalHz>
   <DshFacts>

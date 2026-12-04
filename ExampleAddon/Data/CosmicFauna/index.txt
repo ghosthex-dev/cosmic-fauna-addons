@@ -1,2 +1,2 @@
-# One definition file per line, in this folder. Lines starting with # are ignored.
+# One definition file per line. Lines starting with # are ignored.
 LanternRay.xml

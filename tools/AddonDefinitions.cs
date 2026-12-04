@@ -7,11 +7,8 @@ using VRageMath;
 namespace CosmicFauna
 {
     /// <summary>
-    /// An addon creature, as its author writes it: one XML file in their mod's Data/CosmicFauna folder (listed in
-    /// Data/CosmicFauna/index.txt), or the same XML handed to the script API's RegisterCreature. Every field has a
-    /// default, so a definition only needs a Key, a Name and its models. docs/ADDON_GUIDE.md explains each field;
-    /// tools/check_addon_definition.py checks a file before it goes in game. Field names are the XML element names, so
-    /// renaming one breaks every addon that uses it.
+    /// An addon creature definition. Each public field is an XML element of the same name, and every field has a
+    /// default, so a definition only needs a Key, a Name and its models. Renaming a field breaks every addon using it.
     /// </summary>
     public class AddonCreatureDefinition
     {
@@ -98,7 +95,7 @@ namespace CosmicFauna
         public string[] SegmentPaths;
         public string HeadPath;
 
-        // Script hooks (Session.AddonApi.cs), set by the addon on this machine.
+        // Set by an addon's script.
         public Action<long> Brain;
         public int BrainEvery = 1;
         public Func<long, float, float> OnHit;
@@ -116,7 +113,7 @@ namespace CosmicFauna
 
     public enum AddonBehaviour { Drifter, Wanderer, Skittish, Predator }
 
-    /// <summary>Reading and checking addon definitions (Session.Addons.cs keeps the loaded ones).</summary>
+    /// <summary>Reading and checking addon definitions.</summary>
     public static class AddonLoader
     {
         public const string Folder = "Data/CosmicFauna/";

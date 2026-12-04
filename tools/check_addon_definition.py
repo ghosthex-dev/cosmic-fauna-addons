@@ -3,10 +3,8 @@ Checks a Cosmic Fauna addon mod's creature definitions before you load the game.
 
 Usage:  python check_addon_definition.py <your addon mod folder>
 
-It reads Data/CosmicFauna/index.txt, then every file listed there, and checks each one the way Cosmic Fauna will
-(Addons/AddonDefinitions.cs, AddonLoader.Check): known field names, numbers that are numbers, the rules on values,
-and that every model it names is really in the mod. The field list comes from the C# itself, so this can't fall
-behind it. Exit code 0 when everything is fine.
+It reads Data/CosmicFauna/index.txt and every file listed there, and checks field names, numbers, the rules on
+values, and that every model named is in the mod. Exit code 0 when everything is fine.
 """
 import os
 import re

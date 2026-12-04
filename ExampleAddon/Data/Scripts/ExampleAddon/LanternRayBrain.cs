@@ -6,11 +6,8 @@ using VRageMath;
 
 namespace ExampleAddon
 {
-    // An optional script for the Lantern Ray. The ray works without it (its definition gives it the Skittish preset);
-    // this adds two things on top:
-    //   - a ray that finds an Aether Whale nearby swims alongside it, like a pilot fish;
-    //   - when a whale is killed, rays nearby scatter for a while.
-    // It only runs on the server, because that's where creatures think. Cosmic Fauna tells clients where they went.
+    // Optional. Rays swim alongside a nearby Aether Whale, and scatter when a whale near them is killed.
+    // Server only: creatures think on the server.
     [MySessionComponentDescriptor(MyUpdateOrder.NoUpdate)]
     public class LanternRayBrain : MySessionComponentBase
     {
@@ -43,7 +40,7 @@ namespace ExampleAddon
 
         private void OnFaunaReady()
         {
-            // Every frame, so steering stays smooth; the expensive part below only runs now and then.
+            // Every frame so steering stays smooth; the whale search below runs less often.
             _fauna.SetBrain(Key, Think, 1);
             _fauna.Subscribe(OnFaunaEvent);
         }
@@ -75,7 +72,7 @@ namespace ExampleAddon
             if (!_riding.TryGetValue(ray, out whale) || !_fauna.Exists(whale))
             {
                 _riding.Remove(ray);
-                return;   // no whale: the Skittish preset carries on as normal
+                return;   // no whale: the Skittish preset takes over
             }
 
             // Hold a spot beside and a little above the whale, matching its speed.
